@@ -1,0 +1,1 @@
+import{c as e,i as t,o as n}from"./tenant-DfrHQ27k.js";import{t as r}from"./write-CgbtLNDO.js";var i=(e,t)=>`/patients/${e}/finance${t}`;async function a(a,o,s,c=1){let l=await n(a,i(o,`/${s}${t({page:c,per_page:100,sort:`-id`})}`));return{data:l.data.filter(e=>r(e.id)).sort((t,n)=>e(n,`created_at`).localeCompare(e(t,`created_at`))),meta:l.meta}}export{a as n,i as t};
