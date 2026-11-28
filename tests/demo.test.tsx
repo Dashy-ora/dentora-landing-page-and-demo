@@ -24,6 +24,20 @@ test("enabled demo: intro from the published settings with an Open demo button t
   assert.match(out, /href="\/en\/contact"[^>]*>Start a real trial</);
 });
 
+test("enabled demo: one Try as card per demo role, each opening the demo as that role", () => {
+  const out = renderToStaticMarkup(<DemoIntro demo={demo()} lang="en" fallbackTrial="/contact" />);
+  assert.match(out, /data-demo-roles/);
+  for (const id of ["owner", "receptionist", "dentist", "assistant", "accountant", "manager"]) assert.match(out, new RegExp(`href="/demo/app\\?role=${id}"`));
+  assert.match(out, /href="\/demo\/app\?role=dentist"[^>]*>Try as Dentist</);
+  const ar = renderToStaticMarkup(<DemoIntro demo={demo()} lang="ar" fallbackTrial="/contact" />);
+  assert.match(ar, /جرّب بدور طبيب أسنان/);
+});
+
+test("demo switched off or unpublished: no role cards", () => {
+  assert.doesNotMatch(renderToStaticMarkup(<DemoIntro demo={demo({ enabled: false })} lang="en" fallbackTrial="/contact" />), /data-demo-roles/);
+  assert.doesNotMatch(renderToStaticMarkup(<DemoIntro demo={null} lang="en" fallbackTrial="/contact" />), /data-demo-roles/);
+});
+
 test("Arabic intro uses the Arabic texts", () => {
   const out = renderToStaticMarkup(<DemoIntro demo={demo()} lang="ar" fallbackTrial="/contact" />);
   assert.match(out, /عيادة النيل/);

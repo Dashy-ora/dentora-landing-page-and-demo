@@ -58,7 +58,31 @@ export function DemoIntro({ demo, lang, fallbackTrial, appAvailable = true }: { 
           <SiteLink href={trial.href} external={trial.external} className="dt-btn dt-btn-lg dt-btn-outline">{trial.label}</SiteLink>
         </div>
       </div>
+      <DemoRoles lang={lang} />
     </section>
+  );
+}
+
+/** "Try it as a staff role": one card per demo role, each opening the demo signed in as that role (`/demo/app?role=`). */
+export function DemoRoles({ lang }: { lang: Lang }) {
+  const s = t(lang).demo;
+  return (
+    <div className="mx-auto mt-10 max-w-5xl" data-demo-roles>
+      <h2 className="text-page-title font-bold text-fg-strong">{s.rolesTitle}</h2>
+      <p className="mt-2 text-fg-secondary">{s.rolesIntro}</p>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {s.roles.map((role) => (
+          <li key={role.id} className="dt-card flex flex-col !p-5">
+            <h3 className="text-lg font-bold text-fg">{role.name}</h3>
+            <p className="mt-2 flex-1 text-sm text-fg-secondary">{role.text}</p>
+            <SiteLink href={`${DEMO_APP_PATH}?role=${role.id}`} className="dt-btn dt-btn-outline mt-4 self-start">
+              {`${s.tryAs} ${role.name}`}
+            </SiteLink>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-sm text-fg-secondary">{s.rolesNote}</p>
+    </div>
   );
 }
 

@@ -72,6 +72,18 @@ const ar = {
     unavailableTitle: "ابدأ تجربتك مع دينتورا",
     unavailableText: "العرض التجريبي غير متاح حاليًا. يمكنك البدء بتجربة حقيقية لعيادتك، أو ترك بياناتك ونتواصل معك.",
     trial: "ابدأ تجربتك",
+    rolesTitle: "جرّب العرض بدور موظف",
+    rolesIntro: "كل دور يرى وحداته وبياناته فقط، كما تحددها صلاحياته. يمكنك تغيير الدور في أي وقت من شريط العرض التجريبي أعلى الصفحة.",
+    rolesNote: "أدوار مقترحة للعرض؛ في العيادة الفعلية يحدد المالك صلاحيات كل دور.",
+    tryAs: "جرّب بدور",
+    roles: [
+      { id: "owner", name: "مالك العيادة", text: "كل الوحدات، من المواعيد إلى الحسابات والإعدادات والفريق." },
+      { id: "receptionist", name: "موظف استقبال", text: "المواعيد والمرضى والمتابعات والحجز الإلكتروني والتأمين والنماذج والتحصيل." },
+      { id: "dentist", name: "طبيب أسنان", text: "الملف السريري وخطط العلاج والتخصصات والمعامل والإحالات." },
+      { id: "assistant", name: "مساعد", text: "التعقيم وتتبع الأدوات والمخزون والمشتريات والأجهزة." },
+      { id: "accountant", name: "محاسب", text: "مطالبات التأمين والخزينة والمحاسبة ودفتر الأستاذ والرواتب والتقارير." },
+      { id: "manager", name: "مدير العيادة والتسويق", text: "العملاء المحتملون والحملات والولاء والموقع الإلكتروني وحالات الإرسال." },
+    ],
   },
 };
 
@@ -143,6 +155,18 @@ const en: Dictionary = {
     unavailableTitle: "Start your Dentora trial",
     unavailableText: "The demo is not available right now. You can start a real trial for your clinic, or leave your details and we will get in touch.",
     trial: "Start your trial",
+    rolesTitle: "Try it as a staff role",
+    rolesIntro: "Each role sees only the modules and data its permissions allow. You can switch role at any time from the demo strip at the top of the page.",
+    rolesNote: "Suggested roles for the demo; in a real clinic the owner sets each role's rights.",
+    tryAs: "Try as",
+    roles: [
+      { id: "owner", name: "Clinic owner", text: "Every module, from the schedule to accounts, settings and the team." },
+      { id: "receptionist", name: "Receptionist", text: "Schedule, patients, follow-ups, online booking, insurance, forms and payments at the desk." },
+      { id: "dentist", name: "Dentist", text: "The clinical file, treatment plans, specialty care, labs and referrals." },
+      { id: "assistant", name: "Assistant", text: "Sterilization and instrument trace, inventory, purchasing and equipment." },
+      { id: "accountant", name: "Accountant", text: "Insurance claims, treasury, accounting, the general ledger, payroll and reports." },
+      { id: "manager", name: "Manager & marketing", text: "Leads, campaigns, loyalty, the clinic website and delivery states." },
+    ],
   },
 };
 
