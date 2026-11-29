@@ -1,0 +1,1 @@
+function e(e){if(!e)return`—`;let t=e.replace(/[_\-.:/]+/g,` `).replace(/([a-z])([A-Z])/g,`$1 $2`).replace(/\s+/g,` `).trim().toLowerCase();return t===``?`—`:t.charAt(0).toUpperCase()+t.slice(1)}export{e as t};
