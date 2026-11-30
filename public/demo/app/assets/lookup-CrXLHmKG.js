@@ -1,0 +1,1 @@
+var e=e=>e(`patients.read`)?`full`:e(`patients.lookup.read`)?`lookup`:`none`;function t(e,t){let n=e.trim();return n===``?null:n.includes(`@`)?t?`email`:null:/^\+?[\d\s-]{5,}$/.test(n)?t?`phone`:null:n.length<3||n.length>12?null:/[؀-ۿ]/.test(n)?`name_ar`:`name`}export{t as n,e as t};
