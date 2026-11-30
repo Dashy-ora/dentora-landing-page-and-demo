@@ -48,3 +48,4 @@ next-env.d.ts
 
 # Local tools and machine-specific files (not part of the project)
 graphify-out/
+.impeccable/
