@@ -45,3 +45,6 @@ next-env.d.ts
 
 # local tooling state
 /.impeccable
+
+# Local tools and machine-specific files (not part of the project)
+graphify-out/
